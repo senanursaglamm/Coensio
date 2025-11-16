@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Inventory Test Automation Suite" verbose="1">
+
+    <listeners>
+        <listener class-name="com.coensio.listeners.TestListener"/>
+    </listeners>
+
+    <!-- Test Configuration -->
+    <parameter name="browser" value="chrome"/>
+
+    <!-- Test 1: Instruction Screen Tests -->
+    <test name="Instruction Screen Tests">
+        <classes>
+            <class name="com.coensio.tests.InventoryInstructionTest">
+                <methods>
+                    <include name="firstTimeCandidateInstructionScreen"/>
+                    <include name="deadlineInformation"/>
+                    <include name="consentCheckboxesDisplayed"/>
+                    <include name="buttonDisabledWithOnlyDataProcessing"/>
+                    <include name="startInventoryButtonEnabledAfterConsent"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <!-- Test 2: Question Screen Tests -->
+    <test name="Question Screen Tests">
+        <classes>
+            <class name="com.coensio.tests.InventoryQuestionTest">
+                <methods>
+                    <include name="continuingCandidateScreen"/>
+                    <include name="questionScreenDisplayed"/>
+                    <include name="questionHasFiveOptions"/>
+                    <include name="answerQuestionAndNavigate"/>
+                    <include name="changingAnswerPersistence"/>
+                    <include name="sidebarGreenCheckAndGrayDot"/>
+                    <include name="saveAndExitReturnsToSameQuestion"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <!-- Test 3: Completion Tests -->
+    <test name="Completion Tests">
+        <classes>
+            <class name="com.coensio.tests.InventoryCompletionTest">
+                <methods>
+                    <include name="answerAllQuestionsAndSubmit"/>
+                    <include name="completionScreenElements"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+</suite>
+
